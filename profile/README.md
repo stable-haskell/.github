@@ -1,59 +1,59 @@
 # 🐢 Stable Haskell
 
-**Making Haskell predictable, stable, and actually fun to use in production! 🚀**
+**Making Haskell predictable, stable, and actually fun to use in production.**
 
-Ever had GHC break your build on a Friday afternoon? Or spent hours debugging why your perfectly fine code stopped compiling after a toolchain update? Yeah, we've been there too. That's why we're building Stable Haskell – because life's too short for compiler surprises! 
+## The Problem
 
-## 🎯 What's This All About?
+GHC ships breaking changes with every release. There is no LTS model, no backport policy, and no stability guarantee. In practice this means:
 
-Stable Haskell is like having that super experienced Haskell dev on your team who always knows how to fix the weird GHC issues. Except it's a whole distribution, and it never takes vacation days. 😄
+- **Compiler upgrades are expensive.** Keeping a large production codebase current with GHC requires at least one dedicated full-time engineer to manage the churn.
+- **Cross-compilation is effectively broken.** Template Haskell makes it extremely difficult to compile Haskell for mobile (iOS, Android), WebAssembly, or Windows from Linux. Languages like Go and Rust simply don't have this problem.
+- **The ecosystem cascades.** Every compiler release forces library updates across all of Hackage. Old versions rarely get patched, so upgrading the compiler means upgrading everything else too.
 
-We're bringing you:
-- **🎪 No More Surprise Parties:** Predictable releases that won't break your builds
-- **🛡️ Battle-Tested Stability:** LTS releases that actually mean Long-Term Support
-- **🦸 GHC Wizards on Speed Dial:** Get help from the folks who literally build GHC
+We know this first-hand. Our team spent years at IOG maintaining a patched compiler fork and the [`haskell.nix`](https://github.com/input-output-hk/haskell.nix) infrastructure just to paper over these gaps while running Haskell in production for the [Cardano](https://cardano.org) blockchain — which has operated continuously across multiple hard forks for years.
 
-## 💪 Who's Behind This Magic?
+## The Solution
 
-Plot twist: We're not just random Haskell enthusiasts (though we are enthusiastic!). Our team includes the actual humans who built:
+**Stable Haskell** is a GHC distribution built around stability, compatibility, and practical usability:
 
-- 🔢 **GHC's Native Bignum Backend** – Making those integers go brrr
-- 🦾 **AArch64 Native Code Generator** – ARM never looked so good
-- 🌐 **JavaScript Backend in GHC** – Because sometimes you need Haskell in your browser
-- 📦 **GHCup** – The installer that actually works™
-- 🏗️ **haskell.nix** – Reproducible builds that don't make you cry
-- 🎯 **Cross-Compilation Magic** – Windows, iOS, Android? We got you!
-- 🔗 **GHC's In-Memory Loader & Linker** – The deep magic stuff
-- 🚀 And tons more cool internals!
+| What | How |
+|---|---|
+| **LTS releases** | Predictable release cadence with backport commitments |
+| **Multi-target** | One compiler binary for all targets — mobile, web, Windows, WASM |
+| **Self-contained** | Download, unzip, run. No `configure && make install`. |
+| **Cabal-first** | Built with `cabal-install`, removing the bespoke GHC build system as a barrier |
+| **External interpreter** | `iserv`-based by default, enabling true cross-compilation including Template Haskell |
+| **Drop-in compatible** | Accepts the same CLI as upstream GHC; incompatible flags produce a clear error message |
 
-Plus, we're huge believers in giving back – we upstream our fixes to GHC and Cabal because a rising tide lifts all lambdas! 🌊
+The distribution ships everything a Haskell developer needs: GHC, cabal-install, and HLS.
 
-## 🎉 Why You'll Love It
+## Who's Behind This
 
-- **Less Yak Shaving:** Spend time writing code, not fighting your toolchain
-- **Ship Faster:** Stable tools = happy developers = features shipped on time
-- **Sleep Better:** Your production Haskell apps won't randomly break at 3 AM
+Our team includes the engineers who built:
+
+- **GHC's Native Bignum Backend** — Arbitrary-precision integers
+- **AArch64 Native Code Generator** — ARM support in GHC
+- **JavaScript Backend in GHC** — Haskell in the browser
+- **GHCup** — The standard Haskell toolchain installer
+- **haskell.nix** — Reproducible Haskell builds with Nix
+- **Cross-compilation support** — Windows, iOS, Android targets
+- **GHC's In-Memory Loader & Linker** — Dynamic loading infrastructure
+- And much more across GHC internals
+
+We're also active contributors to the wider ecosystem: GHC Steering Committee, Core Libraries Committee, Haskell.org Committee, and the Haskell Foundation. We upstream our fixes.
 
 ## 🤝 Come Hang Out!
-
-We're building a community of Haskellers who value stability AND innovation. Join us:
 
 [![X (Twitter)](https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/StableHaskell)
 [![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/stable-haskell)
 [![Discord](https://img.shields.io/badge/Discord-7289DA?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/aNN8XcQfA6)
 [![Telegram](https://img.shields.io/badge/Telegram-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/stablehaskell)
 
-## 🌟 Want to Know More?
+## Learn More
 
-Head over to [stable-haskell.org](https://www.stable-haskell.org) where you can:
-- 📝 Sign up for updates (we promise not to spam!)
-- 🤖 Try our AI advisor that tells you how Stable Haskell can help YOUR specific project
-- 🎯 Check out all the details your manager will love
-
-## 🐢 Why a Turtle?
-
-Because we believe in the philosophy: **Slow and steady wins the race!** Our mascot represents reliability, longevity, and the wisdom to know that sometimes moving carefully is the fastest way forward. Plus, turtles are adorable. 🐢💚
+- **[stable-haskell.org](https://www.stable-haskell.org)** — Sign up for updates and try our AI advisor
+- **[Why Stable Haskell?](WHY.md)** — The full rationale: production experience, technical architecture decisions, and our vision for the ecosystem
 
 ---
 
-*P.S. We're putting our money where our mouth is – a portion of proceeds goes to the Haskell Foundation because we love this community! ❤️*
+*A portion of proceeds goes to the Haskell Foundation. 🐢*
